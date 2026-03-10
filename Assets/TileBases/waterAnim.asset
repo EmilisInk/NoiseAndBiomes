@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13b75c95f34a00d4e8c04f76b73312e6, type: 3}
+  m_Name: waterAnim
+  m_EditorClassIdentifier: 
+  m_AnimatedSprites:
+  - {fileID: 21300000, guid: 2316686cd38daca43bc347dd01943356, type: 3}
+  - {fileID: 21300000, guid: 4c99834f7b032734fb89aaff86d96947, type: 3}
+  - {fileID: 21300000, guid: 7002520df4b11cd4ea228213d28db928, type: 3}
+  - {fileID: 21300000, guid: 5fce9f1ca4f20ef4c800406f954601ae, type: 3}
+  - {fileID: 21300000, guid: a99984bff0b0b2443943e4f16923411e, type: 3}
+  - {fileID: 21300000, guid: 7b76f24516c0df546b44dff2e7536151, type: 3}
+  - {fileID: 21300000, guid: 6a05c3c4afeaaf246ad1631980863164, type: 3}
+  m_MinSpeed: 5
+  m_MaxSpeed: 5
+  m_AnimationStartTime: 0
+  m_AnimationStartFrame: 0
+  m_TileColliderType: 0
+  m_TileAnimationFlags: 0

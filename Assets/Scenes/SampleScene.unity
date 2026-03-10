@@ -398,7 +398,7 @@ MonoBehaviour:
   temperatureScale: 0.05
   humidityScale: 0.05
   tilemap: {fileID: 1643897487}
-  waterTile: {fileID: 11400000, guid: 6b6dfc4b8ac9d0e45919780b76c1975c, type: 2}
+  waterTile: {fileID: 11400000, guid: 01618cc558bbe524d9e9f64ca8720ce1, type: 2}
   polarDesertTile: {fileID: 11400000, guid: 5965472a1b7307e4b8ebe6deb3262fbd, type: 2}
   tundraTile: {fileID: 11400000, guid: a4d10504724f15149a7b728f683d5f33, type: 2}
   taigaTile: {fileID: 11400000, guid: 0ddfd389a40935144be0133a347a915b, type: 2}
