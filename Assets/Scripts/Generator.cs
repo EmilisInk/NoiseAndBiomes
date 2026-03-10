@@ -65,7 +65,6 @@ public class Generator : MonoBehaviour
                     continue;
                 }
 
-                // ===== BIOMES =====
                 if (temp < -0.5f)
                 {
                     if (humid < -0.2f)
