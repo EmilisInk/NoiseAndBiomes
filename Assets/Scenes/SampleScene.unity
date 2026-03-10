@@ -270,6 +270,7 @@ GameObject:
   - component: {fileID: 1643897485}
   - component: {fileID: 1643897487}
   - component: {fileID: 1643897486}
+  - component: {fileID: 1643897488}
   m_Layer: 0
   m_Name: Tilemap
   m_TagString: Untagged
@@ -312,7 +313,7 @@ TilemapRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 30d7f3a2a746f0441b511b64e03c644a, type: 2}
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -379,6 +380,35 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!114 &1643897488
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1643897484}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc43584f7cd51d24986796561185d09d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  worldWidth: 100
+  worldHeight: 100
+  landScale: 0.05
+  temperatureScale: 0.05
+  humidityScale: 0.05
+  tilemap: {fileID: 1643897487}
+  waterTile: {fileID: 11400000, guid: 6b6dfc4b8ac9d0e45919780b76c1975c, type: 2}
+  polarDesertTile: {fileID: 11400000, guid: 5965472a1b7307e4b8ebe6deb3262fbd, type: 2}
+  tundraTile: {fileID: 11400000, guid: a4d10504724f15149a7b728f683d5f33, type: 2}
+  taigaTile: {fileID: 11400000, guid: 0ddfd389a40935144be0133a347a915b, type: 2}
+  steppeTile: {fileID: 11400000, guid: ce9ea5bf432cf5e47b52caf24d012465, type: 2}
+  temperateForestTile: {fileID: 11400000, guid: 3c051ed397d90c54fa0ad6a5e64cb45b, type: 2}
+  temperateRainForestTile: {fileID: 11400000, guid: a898832e09a52a845b1ac1108805146c, type: 2}
+  desertTile: {fileID: 11400000, guid: 8e0159c7a88ad0e4b85404b48ed1eff1, type: 2}
+  savannaTile: {fileID: 11400000, guid: bcbf198528049ca4682ec75867567c54, type: 2}
+  tropicalRainforestTile: {fileID: 11400000, guid: 54807dc6319eeaf4b8840bdf4f43cc00, type: 2}
+  seed: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
