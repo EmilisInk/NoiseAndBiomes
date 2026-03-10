@@ -40,16 +40,22 @@ public class Generator : MonoBehaviour
     {
         var offset = new float2(seed, seed);
 
-
         for (int x = 0; x < worldWidth; x++)
         {
             for (int y = 0; y < worldHeight; y++)
             {
-                float land = noise.snoise(new float2(x * landScale + offset.x, y * landScale + offset.y));
+                float landA = noise.snoise(new float2(x * landScale + offset.x, y * landScale + offset.y));
+                float landB = noise.snoise(new float2(x * landScale * 2f + offset.x + 200, y * landScale * 2f + offset.y + 200));
+                float land = (landA * 0.7f) + (landB * 0.3f);
 
-                float temp = noise.snoise(new float2(x * temperatureScale + offset.x + 100, y * temperatureScale + offset.y + 100));
+                float latitude = (float)y / worldHeight;
+                float latTemp = math.lerp(-1f, 1f, latitude);
 
-                float humid = noise.snoise(new float2(x * humidityScale + offset.x + 200, y * humidityScale + offset.y + 200));
+                float tempNoise = noise.snoise(new float2(x * temperatureScale + offset.x + 80, y * temperatureScale + offset.y + 80));
+                float temp = latTemp + tempNoise * 0.35f;
+
+                float humidNoise = noise.snoise(new float2(x * humidityScale + offset.x + 160, y * humidityScale + offset.y + 160));
+                float humid = humidNoise + (land > 0 ? 0.15f : 0f);
 
                 var pos = new Vector3Int(x, y, 0);
 
@@ -59,41 +65,40 @@ public class Generator : MonoBehaviour
                     continue;
                 }
 
-                if (temp < -0.3f && humid < -0.2f)
+                // ===== BIOMES =====
+                if (temp < -0.5f)
                 {
-                    tilemap.SetTile(pos, polarDesertTile);
+                    if (humid < -0.2f)
+                        tilemap.SetTile(pos, polarDesertTile);
+                    else
+                        tilemap.SetTile(pos, tundraTile);
                 }
-                else if (temp < -0.3f && humid >= -0.2f && humid <= 0.2f)
+                else if (temp < -0.1f)
                 {
-                    tilemap.SetTile(pos, tundraTile);
+                    if (humid < -0.3f)
+                        tilemap.SetTile(pos, steppeTile);
+                    else if (humid < 0.2f)
+                        tilemap.SetTile(pos, taigaTile);
+                    else
+                        tilemap.SetTile(pos, temperateRainForestTile);
                 }
-                else if (temp < -0.3f && humid > 0.2f)
+                else if (temp < 0.4f)
                 {
-                    tilemap.SetTile(pos, taigaTile);
+                    if (humid < -0.35f)
+                        tilemap.SetTile(pos, desertTile);
+                    else if (humid < 0.15f)
+                        tilemap.SetTile(pos, savannaTile);
+                    else
+                        tilemap.SetTile(pos, temperateForestTile);
                 }
-                else if (temp >= -0.3f && temp <= 0.3f && humid < -0.2f)
+                else
                 {
-                    tilemap.SetTile(pos, steppeTile);
-                }
-                else if (temp >= -0.3f && temp <= 0.3f && humid >= -0.2f && humid <= 0.2f)
-                {
-                    tilemap.SetTile(pos, temperateForestTile);
-                }
-                else if (temp >= -0.3f && temp <= 0.3f && humid > 0.2f)
-                {
-                    tilemap.SetTile(pos, temperateRainForestTile);
-                }
-                else if (temp > 0.3f && humid < -0.2f)
-                {
-                    tilemap.SetTile(pos, desertTile);
-                }
-                else if (temp > 0.3f && humid >= -0.2f && humid <= 0.2f)
-                {
-                    tilemap.SetTile(pos, savannaTile);
-                }
-                else if (temp > 0.3f && humid > 0.2f)
-                {
-                    tilemap.SetTile(pos, tropicalRainforestTile);
+                    if (humid < -0.25f)
+                        tilemap.SetTile(pos, desertTile);
+                    else if (humid < 0.25f)
+                        tilemap.SetTile(pos, savannaTile);
+                    else
+                        tilemap.SetTile(pos, tropicalRainforestTile);
                 }
             }
         }
